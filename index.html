@@ -221,6 +221,7 @@ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((t,j)=>{t.setAttribute('ar
    });
    return nodes;
  });
+ const nextPose=[2,3,1,0], duration=5, strength=.7;
  let index=0,start=performance.now(),jump=-10000,frame;
  const sin=Math.sin,pi=Math.PI;
  function move(el,v){el.setAttribute('transform',v)}
@@ -231,10 +232,11 @@ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((t,j)=>{t.setAttribute('ar
  }
  function draw(now){
    let t=Math.max(0,now-start)/1000;
-   if(t>=(index?3.6:2.6)){select((index+1)%4,now);t=0}
+   if(t>=duration){select(nextPose[index],now);t=0}
    const g=parts[index],beat=t*2*pi,phase=beat/1.65;
+   const jumpScale=index===0?1:strength;
    const h=Math.max(0,Math.min(1,(now-jump)/620));
-   move(hop,'translate(0 '+(-32*sin(pi*h))+') rotate('+(-5*sin(pi*h))+' 580 360)');
+   move(hop,'translate(0 '+(-32*jumpScale*sin(pi*h))+') rotate('+(-5*jumpScale*sin(pi*h))+' 580 360)');
    if(index===0){
      move(g.bob,'translate(0 '+(-1+Math.cos(phase))+') rotate('+(1.5*sin(phase))+' 580 298)');
      rotate(g.hair,4*sin(phase-0.7),580,129);
@@ -243,15 +245,15 @@ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((t,j)=>{t.setAttribute('ar
      move(g.blink,'translate(0 '+(195*(1-eye))+') scale(1 '+eye+')');
    }else{
      const x=[0,1295,953,1504][index],y=index===3?320:0;
-     move(g.wobble,'translate(0 '+(-3+3*Math.cos(phase))+') rotate('+(2.6*sin(phase))+' '+x+' '+(y+354)+')');
-     rotate(g.locks,4.5*sin(beat/1.4-.45),x,132+y);
-     rotate(g.tuft,-5*sin(beat/1.4),x,107+y);
-     const arm=beat/[1,.76,1,1.32][index],swing=[0,31,-16,19][index];
+     move(g.wobble,'translate(0 '+(strength*(-3+3*Math.cos(phase)))+') rotate('+(strength*2.6*sin(phase))+' '+x+' '+(y+354)+')');
+     rotate(g.locks,strength*4.5*sin(beat/1.4-.45),x,132+y);
+     rotate(g.tuft,-strength*5*sin(beat/1.4),x,107+y);
+     const arm=beat/[1,.76,1,1.32][index],swing=strength*[0,31,-16,19][index];
      rotate(g.leftarm,swing*(.5-.5*Math.cos(arm)),index===1?1201:x-50,index===1?241:253+y);
      rotate(g.rightarm,-swing*(.5-.5*Math.cos(arm+.62)),index===1?1361:x+34,index===1?241:257+y);
      for(const side of [-1,1]){
-       const lift=Math.max(0,side*sin(beat/1.5)),pivot=x+(side<0?-31:27),py=y+297;
-       if(side===1&&index===1)rotate(g.rightleg,-12+17*Math.cos(beat/.86),pivot,py);
+       const lift=strength*Math.max(0,side*sin(beat/1.5)),pivot=x+(side<0?-31:27),py=y+297;
+       if(side===1&&index===1)rotate(g.rightleg,strength*(-12+17*Math.cos(beat/.86)),pivot,py);
        else move(side<0?g.leftleg:g.rightleg,'translate('+pivot+' '+py+') rotate('+(-side*lift*10)+') scale(1 '+(1-.14*lift)+') translate('+(-pivot)+' '+(-py)+')');
      }
      g.effects.forEach(({el,x,y},i)=>{
@@ -271,7 +273,7 @@ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((t,j)=>{t.setAttribute('ar
    if(still.matches){hop.removeAttribute('transform');return}
    if(!document.hidden){start=performance.now();frame=requestAnimationFrame(tick)}
  }
- mascot.onclick=()=>{select((index+1)%4,performance.now());if(!still.matches)jump=start};
+ mascot.onclick=()=>{select(nextPose[index],performance.now());if(!still.matches)jump=start};
  document.addEventListener('visibilitychange',refresh);
  window.addEventListener('pageshow',refresh);
  if(still.addEventListener)still.addEventListener('change',refresh);else still.addListener(refresh);
