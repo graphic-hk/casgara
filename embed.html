@@ -232,37 +232,39 @@ html,body{height:100%;background:transparent}body{display:flex;align-items:cente
 </g><g class="fx heart" style="animation-delay:-0.37s"><path xmlns="http://www.w3.org/2000/svg" transform="matrix(1,0,0,-1,1625.0217,447.06379)" d="M0 0C-2.544 2.249-6.011 2.756-9.094 1.671-9.363 4.929-11.243 7.885-14.335 9.288-19.032 11.42-24.332 8.964-27.043 4.247-30.193-1.232-26.921-12.693-22.923-16.978-22.799-17.156-22.659-17.327-22.481-17.484-22.288-17.655-22.059-17.811-21.813-17.958-21.578-18.123-21.343-18.268-21.107-18.374-20.891-18.472-20.677-18.531-20.465-18.57-14.92-20.469-3.123-18.773 .591-13.659 3.789-9.257 3.865-3.416 0 0" fill="#ce2035" />
 </g><g class="fx heart" style="animation-delay:-0.74s"><path xmlns="http://www.w3.org/2000/svg" transform="matrix(1,0,0,-1,1390.843,403.8465)" d="M0 0C-3.156-1.252-5.176-4.115-5.602-7.356-8.63-6.123-12.117-6.463-14.766-8.586-18.791-11.811-18.997-17.649-16.016-22.201-12.553-27.487-.851-29.751 4.778-28.122 4.993-28.093 5.21-28.045 5.43-27.957 5.67-27.862 5.912-27.729 6.155-27.576 6.408-27.441 6.643-27.296 6.845-27.135 7.03-26.986 7.179-26.822 7.31-26.65 11.511-22.563 15.332-11.273 12.45-5.649 9.969-.806 4.794 1.902 0 0" fill="#ce2035" />
 </g><g class="shine" style="animation-delay:-1.1099999999999999s"><path xmlns="http://www.w3.org/2000/svg" transform="matrix(1,0,0,-1,1453.4689,506.10609)" d="M0 0C-1.992 .299-3.883-.567-5.068-2.102-6.253-.567-8.144 .299-10.136 0-13.163-.454-15.01-3.387-14.838-6.612-14.639-10.357-9.311-15.008-5.937-15.852-5.818-15.901-5.693-15.941-5.554-15.962-5.402-15.984-5.238-15.988-5.068-15.982-4.898-15.988-4.734-15.984-4.582-15.962-4.443-15.941-4.318-15.901-4.199-15.852-.825-15.008 4.503-10.357 4.702-6.612 4.874-3.387 3.027-.454 0 0" fill="#ffffff" />
-</g></g></g></g></g></svg><span class="tap" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17V9a2 2 0 0 1 4 0v6a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v4q0 4-3 7H12L4 19q-1-4 3-3l3 3z" fill="white"/><path d="M12 1v2M4 4l2 2M1 11h3M20 4l-2 2"/></svg>ลองแตะดู</span></button><i>I'm COFFEA!</i></div><a class=go target="_top" href="https://graphic-hk.github.io/casgara/#fruit">สำรวจผลกาแฟ　↓</a><script>document.querySelector('.coffea').onclick=()=>{
-const hop=document.querySelector('.hop');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){
- const label=document.querySelector('.art i');label.textContent='Hello! ♡';
- clearTimeout(label.restore);label.restore=setTimeout(()=>label.textContent="I'm COFFEA!",1400);return
-}
-if(hop.getAnimations().length)return;
-hop.style.transformOrigin='580px 360px';
-hop.animate([{transform:'none',easing:'ease-in'},{offset:.18,transform:'scale(1.035,.94)',easing:'ease-out'},{offset:.51,transform:'translateY(-32px) rotate(-5deg)',easing:'ease-in'},{offset:.83,transform:'scale(1.03,.95)',easing:'ease-out'},{transform:'none'}],620)
-}
-
-if(document.querySelector('.coffea').getClientRects().length || document.body.dataset.show!=='button'){
- const still=matchMedia('(prefers-reduced-motion: reduce)');
- const poses=[...document.querySelectorAll('.coffea .pose')];
- const stage=document.querySelector('.coffea .stage');
- let current=0, timer, visible=false;
- function show(n){poses[current].style.display='none';current=n;poses[n].style.display='inline'}
- function plan(){
-   clearTimeout(timer);
-   if(still.matches){stage.getAnimations().forEach(a=>a.cancel());show(0);return}
-   if(!visible||document.hidden)return;
-   timer=setTimeout(()=>{
-     if(!document.querySelector('.hop').getAnimations().length){
-       stage.animate([{transform:'none'},{transform:'translateY(-10px) rotate(2deg)',offset:.43},{transform:'translateY(2px)',offset:.82},{transform:'none'}],{duration:440,easing:'ease-in-out'});
-       setTimeout(()=>{if(!still.matches)show((current+1)%poses.length)},194);
-     }
-     plan();
-   },[5200,3750,3850,4000][current]);
+</g></g></g></g></g></svg><span class="tap" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17V9a2 2 0 0 1 4 0v6a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v4q0 4-3 7H12L4 19q-1-4 3-3l3 3z" fill="white"/><path d="M12 1v2M4 4l2 2M1 11h3M20 4l-2 2"/></svg>ลองแตะดู</span></button><i>I'm COFFEA!</i></div><a class=go target="_top" href="https://graphic-hk.github.io/casgara/#fruit">สำรวจผลกาแฟ　↓</a><script>
+;(function(){
+ const mascot=document.querySelector('.coffea');
+ if(!mascot||document.body.dataset.show==='button')return;
+ const still=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const poses=Array.from(mascot.querySelectorAll('.pose'));
+ const hop=mascot.querySelector('.hop');
+ let index=0,timer,jump;
+ function next(){
+   poses[index].style.display='none';
+   index=(index+1)%poses.length;
+   poses[index].style.display='inline';
  }
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;plan()}).observe(document.querySelector('.coffea'));
- document.addEventListener('visibilitychange',plan);
- still.addEventListener('change',plan);
-}
+ function schedule(){
+   clearTimeout(timer);
+   if(still.matches||document.hidden)return;
+   timer=setTimeout(function(){next();schedule()},index===0?2600:3600);
+ }
+ function refresh(){
+   if(still.matches&&jump)jump.cancel();
+   mascot.setAttribute('aria-label',still.matches?'แตะเพื่อเปลี่ยนท่า COFFEA':'แตะให้ COFFEA กระโดดและเปลี่ยนท่า');
+   schedule();
+ }
+ mascot.onclick=function(){
+   next();schedule();
+   if(still.matches||typeof hop.animate!=='function'||(jump&&jump.playState==='running'))return;
+   hop.style.transformOrigin='580px 360px';
+   jump=hop.animate([{transform:'none',easing:'ease-in'},{offset:.18,transform:'scale(1.035,.94)',easing:'ease-out'},{offset:.51,transform:'translateY(-32px) rotate(-5deg)',easing:'ease-in'},{offset:.83,transform:'scale(1.03,.95)',easing:'ease-out'},{transform:'none'}],620);
+ };
+ document.addEventListener('visibilitychange',schedule);
+ window.addEventListener('pageshow',schedule);
+ if(still.addEventListener)still.addEventListener('change',refresh);
+ else if(still.addListener)still.addListener(refresh);
+ refresh();
+})();
 </script></body></html>

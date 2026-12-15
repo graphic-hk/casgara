@@ -240,37 +240,39 @@
 const buttons=document.querySelectorAll('.tabs button'),layers=document.querySelectorAll('#fruit g'),desc=document.querySelector('#desc'),copy=['เปลือกบาง ๆ ห่อหุ้มผลกาแฟ เมื่อทำแห้งพร้อมเนื้อผลจะได้คาสคาร่า (Cascara) สำหรับชงเป็นเครื่องดื่ม',desc.textContent,'เมล็ดกาแฟมักอยู่เป็นคู่ภายในผล หลังแยกเนื้อผลและทำแห้งแล้ว จึงนำเมล็ดไปสี คั่ว บด และชงเป็นกาแฟที่เราคุ้นเคย'];
 buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((t,j)=>{t.setAttribute('aria-pressed',i===j);layers[j].classList.toggle('on',i===j)});desc.textContent=copy[i]})
 
-document.querySelector('.coffea').onclick=()=>{
-const hop=document.querySelector('.hop');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){
- const label=document.querySelector('.art i');label.textContent='Hello! ♡';
- clearTimeout(label.restore);label.restore=setTimeout(()=>label.textContent="I'm COFFEA!",1400);return
-}
-if(hop.getAnimations().length)return;
-hop.style.transformOrigin='580px 360px';
-hop.animate([{transform:'none',easing:'ease-in'},{offset:.18,transform:'scale(1.035,.94)',easing:'ease-out'},{offset:.51,transform:'translateY(-32px) rotate(-5deg)',easing:'ease-in'},{offset:.83,transform:'scale(1.03,.95)',easing:'ease-out'},{transform:'none'}],620)
-}
 
-if(document.querySelector('.coffea').getClientRects().length || document.body.dataset.show!=='button'){
- const still=matchMedia('(prefers-reduced-motion: reduce)');
- const poses=[...document.querySelectorAll('.coffea .pose')];
- const stage=document.querySelector('.coffea .stage');
- let current=0, timer, visible=false;
- function show(n){poses[current].style.display='none';current=n;poses[n].style.display='inline'}
- function plan(){
-   clearTimeout(timer);
-   if(still.matches){stage.getAnimations().forEach(a=>a.cancel());show(0);return}
-   if(!visible||document.hidden)return;
-   timer=setTimeout(()=>{
-     if(!document.querySelector('.hop').getAnimations().length){
-       stage.animate([{transform:'none'},{transform:'translateY(-10px) rotate(2deg)',offset:.43},{transform:'translateY(2px)',offset:.82},{transform:'none'}],{duration:440,easing:'ease-in-out'});
-       setTimeout(()=>{if(!still.matches)show((current+1)%poses.length)},194);
-     }
-     plan();
-   },[5200,3750,3850,4000][current]);
+;(function(){
+ const mascot=document.querySelector('.coffea');
+ if(!mascot||document.body.dataset.show==='button')return;
+ const still=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const poses=Array.from(mascot.querySelectorAll('.pose'));
+ const hop=mascot.querySelector('.hop');
+ let index=0,timer,jump;
+ function next(){
+   poses[index].style.display='none';
+   index=(index+1)%poses.length;
+   poses[index].style.display='inline';
  }
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;plan()}).observe(document.querySelector('.coffea'));
- document.addEventListener('visibilitychange',plan);
- still.addEventListener('change',plan);
-}
+ function schedule(){
+   clearTimeout(timer);
+   if(still.matches||document.hidden)return;
+   timer=setTimeout(function(){next();schedule()},index===0?2600:3600);
+ }
+ function refresh(){
+   if(still.matches&&jump)jump.cancel();
+   mascot.setAttribute('aria-label',still.matches?'แตะเพื่อเปลี่ยนท่า COFFEA':'แตะให้ COFFEA กระโดดและเปลี่ยนท่า');
+   schedule();
+ }
+ mascot.onclick=function(){
+   next();schedule();
+   if(still.matches||typeof hop.animate!=='function'||(jump&&jump.playState==='running'))return;
+   hop.style.transformOrigin='580px 360px';
+   jump=hop.animate([{transform:'none',easing:'ease-in'},{offset:.18,transform:'scale(1.035,.94)',easing:'ease-out'},{offset:.51,transform:'translateY(-32px) rotate(-5deg)',easing:'ease-in'},{offset:.83,transform:'scale(1.03,.95)',easing:'ease-out'},{transform:'none'}],620);
+ };
+ document.addEventListener('visibilitychange',schedule);
+ window.addEventListener('pageshow',schedule);
+ if(still.addEventListener)still.addEventListener('change',refresh);
+ else if(still.addListener)still.addListener(refresh);
+ refresh();
+})();
 </script></html>
