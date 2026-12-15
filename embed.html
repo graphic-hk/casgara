@@ -24,7 +24,15 @@ html,body{height:100%;background:transparent}body{display:flex;align-items:cente
 [data-show=button] .art,[data-show=mascot] .go{display:none}
 [data-show=button] .go{margin:0}
 [data-show=mascot] .art{width:min(87vw,96vh,480px)}
-.stage{transform-origin:580px 357px}@media(prefers-reduced-motion:no-preference){.wobble{transform-box:fill-box;transform-origin:50% 97%;animation:dance 1.9s ease-in-out infinite}@keyframes dance{0%,100%{transform:rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}}</style><body><script>document.body.dataset.show=new URLSearchParams(location.search).get('show')||'both'</script><div class=art><svg viewBox="0 0 500 520"><path d="M30 145Q-15 78 69 73T55 27M431 362q104 37 25 73l15-23m-15 23 31 4M405 49q-4 36-43 49l12-20m-12 20 25 3" fill=none stroke="#ce2035" stroke-width="4" stroke-linecap="round"/><circle cx="53" cy="380" r="22" fill="#ce2035"/><circle cx="22" cy="349" r="9" fill="#ce2035"/></svg><button class="coffea" aria-label="แตะให้ COFFEA กระโดด"><svg xmlns="http://www.w3.org/2000/svg" viewBox="398 15 362 370" aria-hidden="true"><defs><clipPath xmlns="http://www.w3.org/2000/svg" id="clip_1">
+.stage{transform-origin:580px 357px}@media(prefers-reduced-motion:no-preference){.wobble{transform-box:fill-box;transform-origin:50% 97%;animation:dance 1.9s ease-in-out infinite}@keyframes dance{0%,100%{transform:rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}}
+.art{container-type:inline-size}
+.art i{pointer-events:none}
+.art .tap{position:absolute;right:-12%;bottom:0;display:flex;align-items:center;gap:5px;background:white;color:#ce2035;border:2px solid;border-radius:32px;box-shadow:0 3px #ce2035;padding:5px 12px;font:700 clamp(13px,4.2cqw,18px)/1.4 seed;white-space:nowrap;transform:rotate(-5deg)}
+.art .tap svg{width:1.6em;height:1.6em;transform:rotate(-18deg)}
+.coffea:hover .tap,.coffea:focus-visible .tap{background:#ffefef}
+.coffea:active .tap{box-shadow:none;transform:translateY(3px) rotate(-5deg)}
+@container (max-width:300px){.art .tap{padding:4px 8px;gap:3px}}
+</style><body><script>document.body.dataset.show=new URLSearchParams(location.search).get('show')||'both'</script><div class=art><button class="coffea" aria-label="แตะให้ COFFEA กระโดด"><svg xmlns="http://www.w3.org/2000/svg" viewBox="398 15 362 370" aria-hidden="true"><defs><clipPath xmlns="http://www.w3.org/2000/svg" id="clip_1">
 <path transform="matrix(1,0,0,-1,0,1080)" d="M535.102 995.796C463.591 975.683 476.626 913.11 476.626 913.11 476.626 913.11 433.795 875.865 482.214 829.309 482.214 829.309 477.332 804.265 496.74 783.868 512.569 767.232 468.619 772.819 485.194 753.327 494.953 741.849 535.288 740.788 554.098 788.276 582.753 860.624 569.182 928.877 604.751 972.331 604.751 972.331 605.98 1001.099 568.084 1001.099 559.339 1001.099 548.511 999.567 535.102 995.796" />
 </clipPath>
 <clipPath xmlns="http://www.w3.org/2000/svg" id="clip_2">
@@ -206,9 +214,13 @@ html,body{height:100%;background:transparent}body{display:flex;align-items:cente
 <path transform="matrix(1,0,0,-1,1453.4689,506.10609)" d="M0 0C-1.992 .299-3.883-.567-5.068-2.102-6.253-.567-8.144 .299-10.136 0-13.163-.454-15.01-3.387-14.838-6.612-14.639-10.357-9.311-15.008-5.937-15.852-5.818-15.901-5.693-15.941-5.554-15.962-5.402-15.984-5.238-15.988-5.068-15.982-4.898-15.988-4.734-15.984-4.582-15.962-4.443-15.941-4.318-15.901-4.199-15.852-.825-15.008 4.503-10.357 4.702-6.612 4.874-3.387 3.027-.454 0 0" fill="#ffffff" />
 <path transform="matrix(1,0,0,-1,1469.8977,545.1674)" stroke-width="4.759" stroke-linecap="round" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0a0002" d="M0 0C0 0 4.345-9.311 13.532-1.12" />
 </g>
-</g></g></g></g></svg></button><i>I'm COFFEA!</i></div><a class=go target="_top" href="https://graphic-hk.github.io/casgara/#fruit">สำรวจผลกาแฟ　↓</a><script>document.querySelector('.coffea').onclick=()=>{
+</g></g></g></g></svg><span class="tap" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17V9a2 2 0 0 1 4 0v6a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v4q0 4-3 7H12L4 19q-1-4 3-3l3 3z" fill="white"/><path d="M12 1v2M4 4l2 2M1 11h3M20 4l-2 2"/></svg>แตะให้โดด</span></button><i>I'm COFFEA!</i></div><a class=go target="_top" href="https://graphic-hk.github.io/casgara/#fruit">สำรวจผลกาแฟ　↓</a><script>document.querySelector('.coffea').onclick=()=>{
 const hop=document.querySelector('.hop');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||hop.getAnimations().length)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const label=document.querySelector('.art i');label.textContent='Hello! ♡';
+ clearTimeout(label.restore);label.restore=setTimeout(()=>label.textContent="I'm COFFEA!",1400);return
+}
+if(hop.getAnimations().length)return;
 hop.style.transformOrigin='580px 360px';
 hop.animate([{transform:'none',easing:'ease-in'},{offset:.18,transform:'scale(1.035,.94)',easing:'ease-out'},{offset:.51,transform:'translateY(-32px) rotate(-5deg)',easing:'ease-in'},{offset:.83,transform:'scale(1.03,.95)',easing:'ease-out'},{transform:'none'}],620)
 }
